@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project with student profiles, now adding Internet Identity authentication for secure student login.",
+  "architectural_notes": [
+    "Uses Internet Identity (ICP) for decentralized authentication"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-a-login-logout-button-to-the-app-header-layout-tsx-that-triggers-internet-identity-authentication-using-the-existing-useinternetidentity-hook-display-the-authenticated-principal-or-a-truncated-identity-string-when-logged-in-and-show-a-login-button-when-logged-out",
+      "title": "Add a Login/Logout button to the app header (Layout.tsx) that triggers Internet Identity authentication using the existing useInternetIdentity hook. Display the authenticated principal or a truncated identity string when logged in, and show a 'Login' button when logged out.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-gate-the-github-profile-submission-form-on-the-submit-page-submitprofile-tsx-behind-authentication-if-the-user-is-not-logged-in-display-a-prompt-instructing-them-to-log-in-with-internet-identity-before-submitting-a-profile-if-logged-in-show-the-submission-form-as-normal",
+      "title": "Gate the GitHub profile submission form on the Submit page (SubmitProfile.tsx) behind authentication. If the user is not logged in, display a prompt instructing them to log in with Internet Identity before submitting a profile. If logged in, show the submission form as normal.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-react-query-hooks-usequeries-ts-to-pass-the-authenticated-actor-from-useactor-when-submitting-profiles-ensuring-the-internet-identity-principal-is-included-in-backend-calls-add-a-query-hook-for-fetching-the-current-user-s-own-profiles-using-the-getmyprofiles-backend-method",
+      "title": "Update the React Query hooks (useQueries.ts) to pass the authenticated actor (from useActor) when submitting profiles, ensuring the Internet Identity principal is included in backend calls. Add a query hook for fetching the current user's own profiles using the getMyProfiles backend method.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-my-profile-navigation-link-in-the-header-layout-tsx-that-is-only-visible-when-the-user-is-authenticated-this-link-should-navigate-to-the-profile-detail-page-of-the-user-s-submitted-github-profile-if-one-exists-or-redirect-to-the-submit-page-if-none-has-been-submitted-yet",
+      "title": "Add a 'My Profile' navigation link in the header (Layout.tsx) that is only visible when the user is authenticated. This link should navigate to the profile detail page of the user's submitted GitHub profile if one exists, or redirect to the submit page if none has been submitted yet.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add Internet Identity authentication so students can securely log in and manage their own profiles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Update the backend actor (backend/main.mo) to associate submitted GitHub profiles with the caller's principal. Store the principal alongside each profile submission so that each Internet Identity user owns their submitted profiles. Expose a query method to fetch profiles belonging to the calling principal.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Student Skill Signal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

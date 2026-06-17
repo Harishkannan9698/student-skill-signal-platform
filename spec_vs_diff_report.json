@@ -1,0 +1,44 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T15:42:35.795Z",
+  "summary": "All five requirements appear to be implemented in the diff. REQ-1 is addressed in Layout.tsx with login/logout controls and principal display. REQ-2 is addressed in SubmitProfile.tsx with a LoginPrompt gating the form. REQ-3 is addressed in backend/main.mo with principalProfiles map, updatePrincipalProfiles helper, and anonymous-caller rejection via AccessControl. REQ-4 is addressed in useQueries.ts with useMyProfiles hook and authentication check in useSubmitAndAnalyze. REQ-5 is addressed in Layout.tsx with a conditional 'My Profile' nav link. However, there are concerns about the REQ-3 getMyProfiles query method visibility in the truncated backend diff, and one notable hallucinated feature is a migration module and a URL parameter utility that were not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "A query method (e.g., getMyProfiles) returns only the profiles submitted by the calling principal",
+      "reason": "The backend/main.mo diff is truncated and does not show the getMyProfiles public query method. The principalProfiles map and updatePrincipalProfiles helper are present, but the actual getMyProfiles query is not visible in the provided diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A backend migration module (backend/migration.mo) was added to handle data schema migration from old to new actor state with a principalProfiles field.",
+      "reason": "No migration module was requested in the build request. The requirements only asked to update backend/main.mo to store and associate principals with profiles.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "A frontend URL parameter utility module (frontend/src/utils/urlParams.ts) was added with functions for reading, persisting, and clearing URL and session storage parameters including admin token handling.",
+      "reason": "No URL parameter utility was requested in the build request. This appears to be infrastructure for admin token management not covered by any requirement.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/SubmitProfile.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

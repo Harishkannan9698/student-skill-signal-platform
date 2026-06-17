@@ -1,0 +1,21 @@
+{
+  "frontend/src/index.css": "High-contrast dark theme using Space Grotesk and Syne fonts, near-black backgrounds with electric cyan primary, vivid emerald/amber accents, global focus-visible styles, hero grid overlay, nav underline animations, glow utilities, and prefers-reduced-motion support.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with high-contrast color tokens, Space Grotesk/Syne font families, custom glow box-shadows, and keyframe animations for gradient-shift, badge-pulse, glow-pulse, and scan-line effects.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations; adds a new `useMyProfiles` hook that fetches the authenticated caller's submitted GitHub usernames, and updates `useSubmitAndAnalyze` to require authentication and invalidate the `myProfiles` cache on success.",
+  "frontend/src/components/Layout.tsx": "App shell with frosted-glass sticky header that now includes Internet Identity login/logout controls, a truncated principal badge when authenticated, and a conditional \"My Profile\" nav link that routes to the user's profile or /submit depending on whether they have a submission.",
+  "frontend/src/components/StatusIndicator.tsx": "Status pill component for idle/pending/analyzing/complete/error states with professional color coding and animated spinner for analyzing state.",
+  "frontend/src/components/SkillIndexBadge.tsx": "Circular skill badge with vivid high-contrast grade colors — S-grade has gold glow-pulse animation, A-grade glows emerald, B-grade glows cyan, C/D grades use muted readable colors without glow effects.",
+  "frontend/src/components/RadarChartComponent.tsx": "Recharts RadarChart for four skill dimensions using CSS variable colors for grid, axis, and fill with a clean tooltip.",
+  "frontend/src/components/TechStackChart.tsx": "Horizontal bar chart showing language distribution with a refined multi-color palette and clean axis/tooltip styling.",
+  "frontend/src/components/CommitActivityChart.tsx": "Bar chart showing 12-week commit activity distribution with primary color bars, grid lines, and clean tooltip.",
+  "frontend/src/components/MetricsCard.tsx": "Data card with accent-specific glow hover effects (cyan/emerald/amber), lift transform on hover, and high-contrast vivid color coding for icons and metric values.",
+  "frontend/src/components/FilterControls.tsx": "Grade filter button group (All/S/A/B/C/D) with grade-specific professional active styles and clean inactive states.",
+  "frontend/src/components/SortControls.tsx": "Sort control buttons for five sort keys with primary active state and clean inactive styling.",
+  "frontend/src/components/LeaderboardRow.tsx": "Leaderboard row with cyan glow lift effect on hover, high-contrast language tags with primary border, and stat icons that colorize on group-hover.",
+  "frontend/src/pages/SubmitProfile.tsx": "Profile submission page that gates the form behind authentication — unauthenticated users see a `LoginPrompt` component with a styled \"Login with Internet Identity\" button, while authenticated users see the full submission form unchanged.",
+  "frontend/src/pages/ProfileDetail.tsx": "Profile detail page using the correct hook names (useGetProfileFromRankings and useReanalyzeProfile), showing skill badge, radar/tech stack/commit charts, metrics cards, and score breakdown.",
+  "frontend/src/pages/Leaderboard.tsx": "Global rankings page with summary stats, grade distribution bar, filter/sort controls, and sortable/filterable list of analyzed profiles.",
+  "frontend/src/pages/Home.tsx": "Landing page with animated gradient hero section, grid overlay, glowing CTA button, oversized Syne typography, vivid stat cards with per-accent glow hovers, and high-contrast feature cards.",
+  "frontend/src/App.tsx": "TanStack Router setup with Layout as the root route component (which renders Outlet internally), and child routes for home, submit, leaderboard, and profile detail pages.",
+  "frontend/index.html": "HTML entry point with updated document title \"Student Skill Signal\" and meta description."
+}

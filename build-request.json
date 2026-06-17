@@ -1,0 +1,119 @@
+{
+  "kind": "build_request",
+  "title": "Add Internet Identity Authentication",
+  "projectName": "Student Skill Signal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add a Login/Logout button to the app header (Layout.tsx) that triggers Internet Identity authentication using the existing useInternetIdentity hook. Display the authenticated principal or a truncated identity string when logged in, and show a 'Login' button when logged out.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add internet identity authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Login with Internet Identity' button is visible in the header when the user is not authenticated",
+        "Clicking the login button opens the Internet Identity authentication flow",
+        "After successful login, the header shows the user's principal or truncated ID and a 'Logout' button",
+        "Clicking 'Logout' clears the session and returns the header to the logged-out state",
+        "Authentication state persists across page reloads"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Gate the GitHub profile submission form on the Submit page (SubmitProfile.tsx) behind authentication. If the user is not logged in, display a prompt instructing them to log in with Internet Identity before submitting a profile. If logged in, show the submission form as normal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add internet identity authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users visiting /submit see a message prompting them to log in",
+        "The GitHub username input and submit button are not rendered for unauthenticated users",
+        "Authenticated users see the full submission form as before",
+        "The login prompt includes a button that triggers the Internet Identity login flow"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update the backend actor (backend/main.mo) to associate submitted GitHub profiles with the caller's principal. Store the principal alongside each profile submission so that each Internet Identity user owns their submitted profiles. Expose a query method to fetch profiles belonging to the calling principal.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add internet identity authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each profile submission record includes the caller's Principal",
+        "A query method (e.g., getMyProfiles) returns only the profiles submitted by the calling principal",
+        "Anonymous callers cannot submit profiles (return an error for anonymous principal)",
+        "Existing profile data and leaderboard queries remain unaffected"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Update the React Query hooks (useQueries.ts) to pass the authenticated actor (from useActor) when submitting profiles, ensuring the Internet Identity principal is included in backend calls. Add a query hook for fetching the current user's own profiles using the getMyProfiles backend method.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add internet identity authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The submit mutation uses the authenticated actor when the user is logged in",
+        "A useMyProfiles hook fetches profiles owned by the authenticated user",
+        "Unauthenticated submission attempts are prevented at the hook level",
+        "Existing leaderboard and ranking queries continue to work for all users"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a 'My Profile' navigation link in the header (Layout.tsx) that is only visible when the user is authenticated. This link should navigate to the profile detail page of the user's submitted GitHub profile if one exists, or redirect to the submit page if none has been submitted yet.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add internet identity authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The 'My Profile' nav link is hidden for unauthenticated users",
+        "Authenticated users see 'My Profile' in the header navigation",
+        "Clicking 'My Profile' navigates to the user's profile detail if a submission exists",
+        "Clicking 'My Profile' navigates to /submit if no profile has been submitted"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use only the existing useInternetIdentity hook from frontend/src/hooks/useInternetIdentity.ts — do not create a new auth implementation",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui/",
+    "Do not break existing leaderboard, ranking, or public profile viewing features for unauthenticated users"
+  ],
+  "nonGoals": [
+    "Social login or third-party OAuth providers",
+    "User profile editing beyond what is already supported",
+    "Email or notification features",
+    "Role-based access control beyond owner-level profile management"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

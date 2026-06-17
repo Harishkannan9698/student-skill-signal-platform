@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* High-contrast dark-first palette */
+    --background: oklch(0.09 0.015 255);
+    --foreground: oklch(0.96 0.008 240);
+
+    --card: oklch(0.13 0.02 255);
+    --card-foreground: oklch(0.96 0.008 240);
+
+    --popover: oklch(0.13 0.02 255);
+    --popover-foreground: oklch(0.96 0.008 240);
+
+    /* Electric cyan as primary */
+    --primary: oklch(0.78 0.18 200);
+    --primary-foreground: oklch(0.09 0.015 255);
+
+    --secondary: oklch(0.17 0.025 255);
+    --secondary-foreground: oklch(0.85 0.01 240);
+
+    --muted: oklch(0.17 0.025 255);
+    --muted-foreground: oklch(0.58 0.03 240);
+
+    --accent: oklch(0.20 0.04 255);
+    --accent-foreground: oklch(0.78 0.18 200);
+
+    --destructive: oklch(0.60 0.22 25);
+    --destructive-foreground: oklch(0.96 0.008 240);
+
+    --border: oklch(0.22 0.03 255);
+    --input: oklch(0.22 0.03 255);
+    --ring: oklch(0.78 0.18 200);
+
+    --success: oklch(0.72 0.20 155);
+    --success-foreground: oklch(0.09 0.015 255);
+
+    --warning: oklch(0.82 0.18 75);
+    --warning-foreground: oklch(0.09 0.015 255);
+
+    --radius: 0.5rem;
+
+    /* Vivid grade colors for dark bg */
+    --grade-s: oklch(0.85 0.18 75);
+    --grade-a: oklch(0.72 0.20 155);
+    --grade-b: oklch(0.78 0.18 200);
+    --grade-c: oklch(0.72 0.16 220);
+    --grade-d: oklch(0.65 0.14 30);
+
+    /* Glow colors */
+    --glow-cyan: rgba(0, 212, 255, 0.35);
+    --glow-emerald: rgba(0, 255, 136, 0.35);
+    --glow-amber: rgba(255, 184, 0, 0.45);
+  }
+
+  .dark {
+    --background: oklch(0.09 0.015 255);
+    --foreground: oklch(0.96 0.008 240);
+
+    --card: oklch(0.13 0.02 255);
+    --card-foreground: oklch(0.96 0.008 240);
+
+    --popover: oklch(0.13 0.02 255);
+    --popover-foreground: oklch(0.96 0.008 240);
+
+    --primary: oklch(0.78 0.18 200);
+    --primary-foreground: oklch(0.09 0.015 255);
+
+    --secondary: oklch(0.17 0.025 255);
+    --secondary-foreground: oklch(0.85 0.01 240);
+
+    --muted: oklch(0.17 0.025 255);
+    --muted-foreground: oklch(0.58 0.03 240);
+
+    --accent: oklch(0.20 0.04 255);
+    --accent-foreground: oklch(0.78 0.18 200);
+
+    --destructive: oklch(0.60 0.22 25);
+    --destructive-foreground: oklch(0.96 0.008 240);
+
+    --border: oklch(0.22 0.03 255);
+    --input: oklch(0.22 0.03 255);
+    --ring: oklch(0.78 0.18 200);
+
+    --success: oklch(0.72 0.20 155);
+    --success-foreground: oklch(0.09 0.015 255);
+
+    --warning: oklch(0.82 0.18 75);
+    --warning-foreground: oklch(0.09 0.015 255);
+
+    --grade-s: oklch(0.85 0.18 75);
+    --grade-a: oklch(0.72 0.20 155);
+    --grade-b: oklch(0.78 0.18 200);
+    --grade-c: oklch(0.72 0.16 220);
+    --grade-d: oklch(0.65 0.14 30);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Syne', system-ui, sans-serif;
+  }
+
+  /* Global focus-visible styles */
+  *:focus-visible {
+    outline: 2px solid oklch(0.78 0.18 200);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Global button interaction */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    transition: all 0.15s ease;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not(:disabled):active {
+    transform: scale(0.96);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Syne', system-ui, sans-serif;
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 0 24px var(--glow-cyan), 0 4px 16px rgba(0, 0, 0, 0.5);
+    border-color: oklch(0.78 0.18 200 / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, oklch(0.78 0.18 200), oklch(0.68 0.20 230));
+  }
+
+  .gradient-hero {
+    background: oklch(0.09 0.015 255);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.78 0.18 200), oklch(0.72 0.20 155));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(135deg, oklch(0.85 0.18 75), oklch(0.78 0.18 200));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px var(--glow-cyan);
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 20px var(--glow-emerald);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 20px var(--glow-amber);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(oklch(0.78 0.18 200 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.78 0.18 200 / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .nav-link-underline {
+    position: relative;
+  }
+
+  .nav-link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: oklch(0.78 0.18 200);
+    transition: width 0.2s ease;
+    border-radius: 1px;
+  }
+
+  .nav-link-underline:hover::after {
+    width: 100%;
+  }
+
+  .nav-link-active::after {
+    width: 100%;
+  }
+
+  /* Input glow on focus */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: oklch(0.78 0.18 200) !important;
+    box-shadow: 0 0 0 2px oklch(0.78 0.18 200 / 0.25), 0 0 12px oklch(0.78 0.18 200 / 0.15) !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

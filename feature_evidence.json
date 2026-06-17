@@ -1,0 +1,89 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-login-logout-button-to-the-app-header-layout-tsx-that-triggers-internet-identity-authentication-using-the-existing-useinternetidentity-hook-display-the-authenticated-principal-or-a-truncated-identity-string-when-logged-in-and-show-a-login-button-when-logged-out",
+      "featureTitle": "Add a Login/Logout button to the app header (Layout.tsx) that triggers Internet Identity authentication using the existing useInternetIdentity hook. Display the authenticated principal or a truncated identity string when logged in, and show a 'Login' button when logged out.",
+      "files": [
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-gate-the-github-profile-submission-form-on-the-submit-page-submitprofile-tsx-behind-authentication-if-the-user-is-not-logged-in-display-a-prompt-instructing-them-to-log-in-with-internet-identity-before-submitting-a-profile-if-logged-in-show-the-submission-form-as-normal",
+      "featureTitle": "Gate the GitHub profile submission form on the Submit page (SubmitProfile.tsx) behind authentication. If the user is not logged in, display a prompt instructing them to log in with Internet Identity before submitting a profile. If logged in, show the submission form as normal.",
+      "files": [
+        "frontend/src/pages/SubmitProfile.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-react-query-hooks-usequeries-ts-to-pass-the-authenticated-actor-from-useactor-when-submitting-profiles-ensuring-the-internet-identity-principal-is-included-in-backend-calls-add-a-query-hook-for-fetching-the-current-user-s-own-profiles-using-the-getmyprofiles-backend-method",
+      "featureTitle": "Update the React Query hooks (useQueries.ts) to pass the authenticated actor (from useActor) when submitting profiles, ensuring the Internet Identity principal is included in backend calls. Add a query hook for fetching the current user's own profiles using the getMyProfiles backend method.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-my-profile-navigation-link-in-the-header-layout-tsx-that-is-only-visible-when-the-user-is-authenticated-this-link-should-navigate-to-the-profile-detail-page-of-the-user-s-submitted-github-profile-if-one-exists-or-redirect-to-the-submit-page-if-none-has-been-submitted-yet",
+      "featureTitle": "Add a 'My Profile' navigation link in the header (Layout.tsx) that is only visible when the user is authenticated. This link should navigate to the profile detail page of the user's submitted GitHub profile if one exists, or redirect to the submit page if none has been submitted yet.",
+      "files": [
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
